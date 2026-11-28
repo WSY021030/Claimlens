@@ -28,7 +28,7 @@ npm run dev
 
 Open <http://localhost:5173>.
 
-Set `OPENAI_API_KEY` in your local environment before using model-backed functionality. Do not commit API keys or `.env` files.
+Set `OPENAI_API_KEY` in your local environment terminal with command "$env:OPENAI_API_KEY =" before using model-backed functionality. Do not commit API keys or `.env` files.
 
 ## Data policy
 
