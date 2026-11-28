@@ -1,0 +1,90 @@
+/* Clickable research citations. All scientific relations originate on the server. */
+.chat-citation-group,
+.chat-citation-trace {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px;
+  vertical-align: baseline;
+  margin: 0 2px;
+}
+
+.chat-citation-trace {
+  margin-left: 3px;
+}
+
+.chat-citation {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.45;
+  white-space: nowrap;
+  cursor: pointer;
+  vertical-align: baseline;
+  text-decoration: none;
+}
+
+.chat-citation-claim {
+  background: #ede9fe;
+  color: #6141b8;
+  border-color: #ddd6fe;
+}
+
+.chat-citation-evidence {
+  background: #e1f8ec;
+  color: #116b48;
+  border-color: #b9e9d0;
+}
+
+.chat-citation-mapping {
+  background: #e9eff8;
+  color: #3b587e;
+  border-color: #ccd9ec;
+}
+
+.chat-citation-relation {
+  opacity: 0.86;
+  font-weight: 600;
+}
+
+.chat-relation-qualifies,
+.chat-relation-contradicts,
+.chat-relation-insufficient_support {
+  background: #fff1df;
+  color: #986112;
+  border-color: #f4d5a2;
+}
+
+.chat-relation-context {
+  background: #e9eff8;
+  color: #4e6480;
+  border-color: #cbd5e1;
+}
+
+.chat-citation:hover,
+.chat-citation-more:hover {
+  filter: brightness(0.96);
+  text-decoration: underline;
+}
+
+.chat-citation:focus-visible,
+.chat-citation-more:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+.chat-citation-more {
+  border: 1px solid #dbe0eb;
+  border-radius: 999px;
+  background: #f7f9fc;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  cursor: pointer;
+}

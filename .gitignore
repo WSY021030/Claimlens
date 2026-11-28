@@ -1,0 +1,49 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python and JavaScript dependencies
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+coverage/
+
+# Paper uploads, analyses, caches and generated artifacts
+backend/data/
+frontend/data/
+/data/
+/analysis/
+/answers/
+/cache/
+/outputs/
+/logs/
+/standardized/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.tmp
+
+# Local editor files, setup/patch scripts and archives
+.vscode/
+.idea/
+*.ps1
+*.bat
+*.cmd
+*.zip
+*.7z
+*.tar
+*.gz
+*.pdf

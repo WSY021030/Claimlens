@@ -1,0 +1,735 @@
+
+/* =========================================
+   ClaimLens Landing Page
+   ========================================= */
+
+.cl-landing {
+  --cl-primary: #4f46e5;
+  --cl-primary-hover: #4338ca;
+  --cl-text: #1e293b;
+  --cl-muted: #7c879b;
+  --cl-border: #e5e9f1;
+  --cl-background: #fafbfe;
+
+  min-height: 100vh;
+  background: var(--cl-background);
+  color: var(--cl-text);
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.cl-landing *,
+.cl-landing *::before,
+.cl-landing *::after {
+  box-sizing: border-box;
+}
+
+.cl-landing button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.cl-landing button:focus-visible,
+.cl-upload-zone:focus-visible {
+  outline: 3px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   Header
+   ========================================= */
+
+.cl-header {
+  height: 76px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--cl-border);
+  flex-shrink: 0;
+}
+
+.cl-header-inner {
+  height: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cl-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.cl-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  background: var(--cl-primary);
+}
+
+.cl-brand-name {
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.cl-prototype-badge {
+  margin-left: 4px;
+  padding: 5px 9px;
+
+  border-radius: 6px;
+  background: #f0f2f8;
+  color: #68758b;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.cl-navigation {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.cl-nav-link {
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: color 0.2s ease;
+}
+
+.cl-nav-link:hover,
+.cl-nav-link.active {
+  color: var(--cl-primary);
+}
+
+.cl-nav-link.active {
+  font-weight: 650;
+}
+
+/* =========================================
+   Main layout
+   ========================================= */
+
+.cl-main {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+
+  padding: 74px 24px 90px;
+  flex: 1;
+}
+
+/* =========================================
+   Hero
+   ========================================= */
+
+.cl-hero {
+  text-align: center;
+  margin-bottom: 43px;
+}
+
+.cl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 7px 13px;
+  margin-bottom: 22px;
+
+  border-radius: 100px;
+  background: #eef2ff;
+  color: var(--cl-primary);
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.cl-status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: #6366f1;
+}
+
+.cl-hero h1 {
+  margin: 0 0 17px;
+
+  font-size: clamp(31px, 4vw, 43px);
+  line-height: 1.23;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+}
+
+.cl-hero h1 span {
+  color: var(--cl-primary);
+}
+
+.cl-hero p {
+  max-width: 560px;
+  margin: 0 auto;
+
+  color: #718096;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   Upload card
+   ========================================= */
+
+.cl-upload-card {
+  padding: 25px 28px 28px;
+
+  background: white;
+  border: 1px solid var(--cl-border);
+  border-radius: 17px;
+
+  box-shadow:
+    0 4px 18px rgba(30, 41, 59, 0.035);
+}
+
+.cl-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 22px;
+}
+
+.cl-card-heading h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.cl-card-heading > span {
+  color: #a0a9b8;
+  font-size: 12px;
+}
+
+/* Drag-and-drop upload zone */
+
+.cl-upload-zone {
+  padding: 38px 20px 34px;
+
+  border: 1.5px dashed #bdc7da;
+  border-radius: 13px;
+  background: #ffffff;
+
+  text-align: center;
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.cl-upload-zone:hover,
+.cl-upload-zone.dragging {
+  border-color: #818cf8;
+  background: #f7f8ff;
+}
+
+.cl-file-input {
+  display: none;
+}
+
+.cl-upload-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+  background: #eef2ff;
+  color: var(--cl-primary);
+}
+
+.cl-upload-zone h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.cl-upload-zone p {
+  margin: 0 0 24px;
+  color: #94a0b2;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Primary action */
+
+.cl-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 12px 21px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: var(--cl-primary);
+  color: white;
+
+  font-size: 13px;
+  font-weight: 650;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cl-primary-button:hover {
+  background: var(--cl-primary-hover);
+  transform: translateY(-1px);
+}
+
+.cl-upload-hint {
+  display: block;
+  margin-top: 19px;
+
+  color: #a0a9b8;
+  font-size: 12px;
+}
+
+/* Upload feedback */
+
+.cl-file-message {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 15px;
+  padding: 12px 14px;
+
+  border-radius: 9px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.cl-file-message.error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.cl-file-message.success {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+/* =========================================
+   Section divider
+   ========================================= */
+
+.cl-section-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin: 36px 0;
+}
+
+.cl-section-divider > span {
+  flex: 1;
+  height: 1px;
+  background: var(--cl-border);
+}
+
+.cl-section-divider p {
+  margin: 0;
+  white-space: nowrap;
+
+  color: #a1aabb;
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   Recent papers
+   ========================================= */
+
+.cl-recent-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  margin-bottom: 19px;
+}
+
+.cl-recent-heading h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.cl-recent-heading p {
+  margin: 0;
+  color: #98a2b3;
+  font-size: 13px;
+}
+
+.cl-paper-count {
+  color: #a0a9b8;
+  font-size: 12px;
+}
+
+.cl-paper-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* Individual paper card */
+
+.cl-paper-card {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 17px;
+
+  padding: 17px 19px;
+
+  border: 1px solid var(--cl-border);
+  border-radius: 12px;
+  background: #ffffff;
+
+  text-align: left;
+  color: inherit;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cl-paper-card:hover {
+  border-color: #a5b4fc;
+
+  box-shadow:
+    0 5px 20px rgba(30, 41, 59, 0.055);
+
+  transform: translateY(-1px);
+}
+
+.cl-paper-icon {
+  width: 43px;
+  height: 47px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+}
+
+.cl-paper-icon.violet {
+  background: #f3efff;
+  color: #8b5cf6;
+}
+
+.cl-paper-icon.blue {
+  background: #eff6ff;
+  color: #3b82f6;
+}
+
+.cl-paper-icon.green {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.cl-paper-icon.orange {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.cl-paper-information {
+  min-width: 0;
+  flex: 1;
+}
+
+.cl-paper-information strong {
+  display: block;
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.cl-paper-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 6px;
+
+  color: #94a0b2;
+  font-size: 12px;
+}
+
+.cl-paper-meta span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-meta-separator {
+  margin: 0 3px;
+}
+
+.cl-paper-arrow {
+  flex-shrink: 0;
+  color: #818cf8;
+
+  transition: transform 0.2s ease;
+}
+
+.cl-paper-card:hover .cl-paper-arrow {
+  transform: translateX(4px);
+}
+
+/* Empty state */
+
+.cl-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  padding: 38px 20px;
+
+  border: 1px dashed var(--cl-border);
+  border-radius: 12px;
+
+  color: #94a3b8;
+  text-align: center;
+}
+
+.cl-empty-state strong {
+  color: #475569;
+  font-size: 14px;
+}
+
+.cl-empty-state p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+
+.cl-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  padding: 22px 16px;
+
+  border-top: 1px solid var(--cl-border);
+  color: #a1aabb;
+
+  font-size: 12px;
+  text-align: center;
+}
+
+.cl-footer-dot {
+  color: #c4cbd6;
+}
+
+/* =========================================
+   Responsive layout
+   ========================================= */
+
+@media (max-width: 768px) {
+  .cl-header {
+    height: 68px;
+  }
+
+  .cl-header-inner {
+    padding: 0 20px;
+  }
+
+  .cl-main {
+    padding: 55px 20px 70px;
+  }
+
+  .cl-hero {
+    margin-bottom: 35px;
+  }
+
+  .cl-hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .cl-upload-card {
+    padding: 20px;
+  }
+
+  .cl-upload-zone {
+    padding: 32px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cl-header-inner {
+    padding: 0 15px;
+  }
+
+  .cl-brand-name {
+    font-size: 18px;
+  }
+
+  .cl-prototype-badge {
+    display: none;
+  }
+
+  .cl-navigation {
+    gap: 16px;
+  }
+
+  .cl-nav-link {
+    font-size: 12px;
+  }
+
+  .cl-main {
+    padding: 43px 16px 60px;
+  }
+
+  .cl-hero h1 {
+    font-size: 30px;
+  }
+
+  .cl-hero p {
+    font-size: 13px;
+  }
+
+  .cl-upload-card {
+    padding: 16px;
+  }
+
+  .cl-card-heading h2 {
+    font-size: 14px;
+  }
+
+  .cl-paper-card {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .cl-paper-information strong {
+    font-size: 13px;
+  }
+
+  .cl-paper-meta {
+    font-size: 11px;
+  }
+
+  .cl-footer {
+    font-size: 11px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-landing *,
+  .cl-landing *::before,
+  .cl-landing *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+
+/* =========================================
+   Recent Papers: Expand / Collapse
+   ========================================= */
+
+.cl-show-more-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  margin-top: 13px;
+  padding: 13px 16px;
+
+  background: transparent;
+  border: 1px solid var(--cl-border);
+  border-radius: 10px;
+
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 550;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.cl-show-more-button:hover {
+  background: #f0f2ff;
+  border-color: #c7d2fe;
+  color: var(--cl-primary);
+}
+
+.cl-show-more-button svg {
+  transition: transform 0.2s ease;
+}
+
+.cl-show-more-button svg.rotated {
+  transform: rotate(180deg);
+}
+
+.cl-resource-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}

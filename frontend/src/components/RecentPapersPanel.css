@@ -1,0 +1,113 @@
+
+/* Recent Papers Panel */
+
+.cr-recent-panel {
+  padding: 15px 12px;
+  background: white;
+  border: 1px solid #e5e9f1;
+  border-radius: 12px;
+}
+
+.cr-recent-header,
+.cr-recent-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cr-recent-header {
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+
+.cr-recent-title {
+  color: #334155;
+  font-size: 12px;
+}
+
+.cr-recent-title svg {
+  color: #64748b;
+}
+
+.cr-recent-header > span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.cr-recent-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.cr-recent-paper {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 9px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #64748b;
+  text-align: left;
+  font-size: 12px;
+}
+
+.cr-recent-paper:hover {
+  background: #f8f9ff;
+  color: #4f46e5;
+}
+
+.cr-recent-paper.active {
+  background: #eef2ff;
+  color: #4f46e5;
+  font-weight: 650;
+}
+
+.cr-recent-paper svg {
+  flex-shrink: 0;
+}
+
+.cr-recent-paper span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cr-recent-empty {
+  margin: 8px 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.cr-recent-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 9px;
+  border: none;
+  border-top: 1px solid #e5e9f1;
+  background: transparent;
+  color: #64748b;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.cr-recent-toggle:hover {
+  color: #4f46e5;
+}
+
+.cr-recent-toggle svg {
+  transition: transform 0.2s;
+}
+
+.cr-recent-toggle svg.rotated {
+  transform: rotate(180deg);
+}
